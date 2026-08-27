@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sábanas RTL — resultados curados</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg:#f1f3f6; --surface:#ffffff; --border:#d7dbe3;
+    --text:#161c26; --text-muted:#5a6478;
+    --accent:#1e3a5f;
+    --shadow:0 1px 2px rgba(15,20,30,.06),0 8px 24px rgba(15,20,30,.06);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg:#0a0f18; --surface:#111827; --border:#232b3d;
+      --text:#e7eaf1; --text-muted:#97a1b8;
+      --accent:#4a7fc9;
+      --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg:#0a0f18; --surface:#111827; --border:#232b3d;
+    --text:#e7eaf1; --text-muted:#97a1b8;
+    --accent:#4a7fc9;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.35);
+  }
+  * { box-sizing:border-box; }
+  html,body { height:100%; }
+  body {
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"IBM Plex Sans",system-ui,sans-serif;
+    display:flex; flex-direction:column; min-height:100vh;
+  }
+  a { color:var(--accent); }
+  header {
+    display:flex; flex-wrap:wrap; align-items:center; gap:.75rem 2rem;
+    padding:1.1rem 1.5rem; background:var(--surface);
+    border-bottom:1px solid var(--border); box-shadow:var(--shadow); z-index:2;
+  }
+  .event { display:flex; flex-direction:column; gap:.15rem; margin-right:auto; }
+  .event .name { font-size:1.05rem; font-weight:600; letter-spacing:-.01em; }
+  .event .place { font-family:"IBM Plex Mono",monospace; font-size:.78rem; color:var(--text-muted); }
+  .back { font-family:"IBM Plex Mono",monospace; font-size:.78rem; text-decoration:none; }
+  .readout { display:flex; gap:1.5rem; flex-wrap:wrap; }
+  .stat { display:flex; flex-direction:column; align-items:flex-start; gap:.1rem; }
+  .stat .label { font-size:.65rem; text-transform:uppercase; letter-spacing:.08em; color:var(--text-muted); }
+  .stat .value { font-family:"IBM Plex Mono",monospace; font-size:.95rem; font-weight:500; font-variant-numeric:tabular-nums; }
+  main { flex:1; min-height:0; position:relative; }
+  .plot-wrap { position:absolute; inset:0; }
+  /* fig.to_html(full_html=False) envuelve el div del plot en un <div> sin
+     altura propia (height:auto) -- sin esto, el plot cae a su alto por
+     defecto (~450px) en vez de llenar .plot-wrap, y se ve "cortado". */
+  .plot-wrap > div { height:100%; width:100%; }
+  .plot-wrap .js-plotly-plot,
+  .plot-wrap .plotly-graph-div { height:100% !important; width:100% !important; }
+  footer {
+    display:flex; flex-wrap:wrap; gap:1.25rem; align-items:center;
+    padding:.7rem 1.5rem; background:var(--surface);
+    border-top:1px solid var(--border); font-size:.78rem; color:var(--text-muted);
+  }
+  .legend-item { display:flex; align-items:center; gap:.4rem; }
+  .swatch { width:.7rem; height:.7rem; border-radius:50%; flex:none; }
+  .swatch.precursor { background:limegreen; }
+  .swatch.other { background:orange; }
+  .swatch.mainshock { width:1rem; height:0; border-top:2px dashed red; border-radius:0; }
+  .swatch.plane { background:darkred; opacity:.5; }
+
+  /* index */
+  .wrap { max-width:960px; margin:0 auto; padding:2.5rem 1.5rem 4rem; width:100%; }
+  h1 { font-size:1.6rem; letter-spacing:-.01em; text-wrap:balance; margin:0 0 .3rem; }
+  .sub { color:var(--text-muted); margin:0 0 2rem; max-width:65ch; }
+  table { width:100%; border-collapse:collapse; font-size:.9rem; }
+  th,td { text-align:left; padding:.6rem .75rem; border-bottom:1px solid var(--border); }
+  th { font-size:.7rem; text-transform:uppercase; letter-spacing:.06em; color:var(--text-muted); font-weight:600; }
+  td.num, th.num { font-family:"IBM Plex Mono",monospace; font-variant-numeric:tabular-nums; }
+  tr:hover td { background:color-mix(in srgb, var(--accent) 6%, transparent); }
+  .row-link { text-decoration:none; color:inherit; font-weight:500; }
+  .row-link:hover { color:var(--accent); }
+  .badge-none { color:var(--text-muted); font-style:italic; }
+
+  @media (max-width:720px) {
+    header { padding:.85rem 1rem; }
+    footer { padding:.6rem 1rem; font-size:.72rem; }
+    .readout { gap:1rem; }
+    table { font-size:.8rem; }
+  }
+</style>
+
+</head>
+<body>
+
+<div class="wrap">
+  <h1>Sábanas RTL — resultados curados</h1>
+  <p class="sub">Sabanas RTL interactivas (tiempo, t0, RTL) para los sismos principales.</p>
+  <table>
+    <thead><tr><th>Evento</th><th class="num">Mag.</th><th class="num">r0</th>
+    <th class="num">M comp.</th></tr></thead>
+    <tbody>
+    <tr>
+          <td><a class="row-link" href="eventos/ms9.html">21/01/2003</a></td>
+          <td class="num">M7.6</td>
+          <td class="num">60 km</td>
+          <td class="num">4.0</td>
+        </tr><tr>
+          <td><a class="row-link" href="eventos/ms3.html">20/10/1995</a></td>
+          <td class="num">M7.1</td>
+          <td class="num">60 km</td>
+          <td class="num">4.0</td>
+        </tr><tr>
+          <td><a class="row-link" href="eventos/ms2.html">09/10/1995</a></td>
+          <td class="num">M8.0</td>
+          <td class="num">60 km</td>
+          <td class="num">4.0</td>
+        </tr>
+    </tbody>
+  </table>
+</div>
+
+</body>
+</html>
